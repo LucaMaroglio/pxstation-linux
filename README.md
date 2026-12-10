@@ -2,95 +2,97 @@
 
 # PxStation Linux
 
-> **PxStation Linux è un fork del porting per Linux di
-> [macos-spice-client](https://github.com/pawelwiecaszek/macos-spice-client)** di Paweł Więcaszek
-> (licenza MIT), rinominato e mantenuto da Luca Maroglio. Fa parte della famiglia PxStation insieme a
-> [PxStation Mac](https://github.com/LucaMaroglio/pxstation-mac) e
+**English** | [Italiano](README.it.md)
+
+> **PxStation Linux is a fork of the Linux port of
+> [macos-spice-client](https://github.com/pawelwiecaszek/macos-spice-client)** by Paweł Więcaszek
+> (MIT licence), renamed and maintained by Luca Maroglio. It belongs to the PxStation family together with
+> [PxStation Mac](https://github.com/LucaMaroglio/pxstation-mac) and
 > [PxStation Windows](https://github.com/LucaMaroglio/pxstation-win).
 
-Le macchine virtuali **Proxmox VE** sulla scrivania Linux: elenco delle VM, accensione e
-spegnimento, connessione con un clic e **riconnessione automatica con un ticket nuovo**. Lo
-schermo della VM è mostrato da `remote-viewer` (virt-viewer).
+**Proxmox VE** virtual machines on the Linux desktop: VM list, power on and power off,
+one-click connection and **automatic reconnection with a fresh ticket**. The VM screen is
+displayed by `remote-viewer` (virt-viewer).
 
-Un unico programma con **due interfacce**: **GTK** per **Cinnamon** (Linux Mint) e **Qt** per
-**KDE Plasma**. Al primo avvio sceglie da solo quella adatta al desktop.
+A single program with **two interfaces**: **GTK** for **Cinnamon** (Linux Mint) and **Qt** for
+**KDE Plasma**. On first launch it picks the right one for the desktop by itself.
 
-È la versione per Linux di [macos-spice-client](https://github.com/pawelwiecaszek/macos-spice-client),
-di cui riprende l'interfaccia e la logica Proxmox. Il protocollo SPICE, invece di essere
-riscritto, è delegato a `remote-viewer`.
+It is the Linux version of [macos-spice-client](https://github.com/pawelwiecaszek/macos-spice-client),
+from which it takes the interface and the Proxmox logic. The SPICE protocol, instead of being
+rewritten, is delegated to `remote-viewer`.
 
-## Funzioni
+## Features
 
-**Macchine virtuali** (finestra principale)
-- Le VM di tutti i server Proxmox configurati, con lo stato (in esecuzione, in pausa, spenta)
-  aggiornato ogni 10 secondi (Ctrl+R per aggiornare subito).
-- **Connetti**, **Riprendi e connetti** o **Avvia e connetti**: il programma avvia la VM se serve,
-  chiede a Proxmox un ticket SPICE nuovo e apre remote-viewer.
-- Menu **Alimentazione** (pulsante ⏻ o clic destro): Arresta, Riavvia, Metti in pausa, Riprendi,
-  Reset… e Spegni forzatamente… Le ultime due chiedono conferma.
+**Virtual machines** (main window)
+- The VMs of all configured Proxmox servers, with their status (running, paused, stopped)
+  refreshed every 10 seconds (Ctrl+R to refresh immediately).
+- **Connect**, **Resume & Connect** or **Start & Connect**: the program starts the VM if needed,
+  asks Proxmox for a fresh SPICE ticket and opens remote-viewer.
+- **Power** menu (⏻ button or right click): Shut Down, Reboot, Pause, Resume,
+  Reset… and Force Power Off… The last two ask for confirmation.
 
-**Sessioni**
-- **Riconnessione automatica** quando la connessione cade: ogni tentativo usa un ticket nuovo
-  ottenuto dall'API. I tentativi sono 8, con attese crescenti (1 → 30 s), e la riconnessione
-  aspetta che torni la rete.
-- Se chiudi tu la finestra non c'è riconnessione, e nemmeno quando arresti la VM dal programma.
-- Se la VM risulta spenta, la notifica e il menu offrono **Avvia e riconnetti**.
-- **Icona nell'area di notifica** con le sessioni aperte. Per ognuna ci sono il menu di
-  alimentazione, Riprova ora, Annulla riconnessione e Disconnetti.
+**Sessions**
+- **Automatic reconnection** when the connection drops: each attempt uses a fresh ticket
+  obtained from the API. There are 8 attempts, with increasing delays (1 → 30 s), and reconnection
+  waits for the network to come back.
+- There is no reconnection if you close the window yourself, nor when you shut down the VM from the program.
+- If the VM turns out to be stopped, the notification and the menu offer **Start & Reconnect**.
+- **Notification area icon** with the open sessions. Each one has the power menu,
+  Try Now, Cancel Reconnection and Disconnect.
 
-**File `.vv`**: puoi aprire anche quelli scaricati dal pulsante SPICE di Proxmox. In
-Preferenze › Generale puoi rendere il programma l'applicazione predefinita per i `.vv`.
+**`.vv` files**: you can also open the ones downloaded with the SPICE button in Proxmox. In
+Preferences › General you can make the program the default application for `.vv` files.
 
-**Sicurezza**
-- Certificato verificato dal sistema o dalla CA del cluster, oppure considerato attendibile
-  dopo il confronto dell'impronta SHA-256. La verifica non si può disattivare.
-- I segreti dei token API stanno nel portachiavi: GNOME Keyring su Cinnamon, KWallet su KDE.
-- I file di connessione temporanei sono privati e vengono cancellati subito.
+**Security**
+- Certificate verified by the system or by the cluster CA, or trusted after comparing its
+  SHA-256 fingerprint. Verification cannot be disabled.
+- API token secrets are stored in the keyring: GNOME Keyring on Cinnamon, KWallet on KDE.
+- Temporary connection files are private and are deleted immediately.
 
-## Le due interfacce
+## The two interfaces
 
-| | Cinnamon | KDE Plasma 5 (X11) | KDE Plasma 6 (Wayland o X11) |
+| | Cinnamon | KDE Plasma 5 (X11) | KDE Plasma 6 (Wayland or X11) |
 |---|---|---|---|
-| Interfaccia | GTK 3 | Qt 5 (PyQt5) | Qt 6 (PyQt6) |
-| Icona nell'area di notifica | XApp (applet di Cinnamon) | StatusNotifierItem | StatusNotifierItem |
-| Portachiavi | GNOME Keyring | KWallet o GNOME Keyring (Secret Service) | KWallet, oppure GNOME Keyring se installato (Secret Service) |
-| Finestre | Barra del titolo integrata, interruttori | Barra degli strumenti, schede, caselle di spunta | come Plasma 5 |
+| Interface | GTK 3 | Qt 5 (PyQt5) | Qt 6 (PyQt6) |
+| Notification area icon | XApp (Cinnamon applet) | StatusNotifierItem | StatusNotifierItem |
+| Keyring | GNOME Keyring | KWallet or GNOME Keyring (Secret Service) | KWallet, or GNOME Keyring if installed (Secret Service) |
+| Windows | Integrated title bar, switches | Toolbar, tabs, check boxes | same as Plasma 5 |
 
-La scelta è automatica: `XDG_CURRENT_DESKTOP` contiene `KDE` → Qt, altrimenti GTK. Per forzare
-una delle due: `LSC_UI=gtk` oppure `LSC_UI=qt`.
+The choice is automatic: `XDG_CURRENT_DESKTOP` contains `KDE` → Qt, otherwise GTK. To force
+one of the two: `LSC_UI=gtk` or `LSC_UI=qt`.
 
-**Qt 5 o Qt 6.** Plasma integra solo la versione di Qt della propria sessione: Qt 5 su Plasma 5,
-Qt 6 su Plasma 6. Solo con quella il programma ha lo stile Breeze, il tema di icone scelto e le
-finestre di dialogo di KDE. Il programma la sceglie da `KDE_SESSION_VERSION`; per forzarla:
-`LSC_QT=5` oppure `LSC_QT=6`. Se manca, usa l'altra versione e lo segnala. In quel caso legge
-comunque il tema di icone di Plasma e apre i file con la finestra di KDE tramite il portale
-(xdg-desktop-portal-kde), ma lo stile resta quello generico di Qt.
+**Qt 5 or Qt 6.** Plasma integrates only the Qt version of its own session: Qt 5 on Plasma 5,
+Qt 6 on Plasma 6. Only with that version does the program get the Breeze style, the selected icon theme and the
+KDE dialogs. The program picks it from `KDE_SESSION_VERSION`; to force it:
+`LSC_QT=5` or `LSC_QT=6`. If it is missing, the program uses the other version and reports it. In that case it still
+reads the Plasma icon theme and opens files with the KDE dialog through the portal
+(xdg-desktop-portal-kde), but the style remains the generic Qt one.
 
-Una versione conta come disponibile solo se il pacchetto contiene davvero `QtCore`, `QtGui` e
-`QtWidgets` e questi si caricano. Un pacchetto installato ma guasto viene trattato come mancante,
-con un avviso che lo distingue. Per esempio KDE neon ha distribuito `python3-pyqt6` per Python 3.12
-con moduli `*.cpython-312-abi3-*.so`, che Python non carica. Sia il programma sia `install.sh`
-ripiegano allora sull'altra versione, se c'è. Se nessuna delle due si carica, il programma usa
-l'interfaccia GTK.
+A version counts as available only if the package really contains `QtCore`, `QtGui` and
+`QtWidgets` and these load. A package that is installed but broken is treated as missing,
+with a warning that tells the two cases apart. For example, KDE neon shipped `python3-pyqt6` for Python 3.12
+with `*.cpython-312-abi3-*.so` modules, which Python does not load. Both the program and `install.sh`
+then fall back to the other version, if present. If neither loads, the program uses
+the GTK interface.
 
-**Integrazione con Plasma 6 su Wayland**
-- Le finestre portano l'id del file `.desktop` (app_id): icona e voce nel task manager corrette.
-- Quando un `.vv` arriva dal browser, oppure si riavvia il programma o si usa un'azione rapida,
-  la richiesta passa all'istanza già aperta insieme al suo token di attivazione (xdg-activation).
-  Così KWin porta davvero in primo piano la finestra giusta (la finestra del programma oppure, per
-  un `.vv`, quella di remote-viewer) invece di farla solo lampeggiare.
-- Le azioni rapide del file `.desktop` (Macchine virtuali, Apri file di connessione…, Preferenze)
-  compaiono nel menu delle applicazioni e nel task manager.
-- Le notifiche sono associate al programma (`desktop-entry`). Quelle con un pulsante (per esempio
-  «Avvia e riconnetti») restano finché le usi o finché la sessione cambia stato; prima, invece,
-  Plasma le chiudeva dopo pochi secondi e il pulsante smetteva di funzionare.
+**Integration with Plasma 6 on Wayland**
+- Windows carry the id of the `.desktop` file (app_id): correct icon and task manager entry.
+- When a `.vv` arrives from the browser, or the program is restarted or a quick action is used,
+  the request is passed to the already running instance together with its activation token (xdg-activation).
+  This way KWin really brings the right window to the front (the program window or, for
+  a `.vv`, the remote-viewer one) instead of just making it flash.
+- The quick actions of the `.desktop` file (Virtual Machines, Open Connection File…, Preferences)
+  appear in the application menu and in the task manager.
+- Notifications are associated with the program (`desktop-entry`). Those with a button (for example
+  “Start & Reconnect”) stay until you use them or until the session changes state; before, instead,
+  Plasma closed them after a few seconds and the button stopped working.
 
-## Requisiti
+## Requirements
 
-Tutto è nei repository di Linux Mint 22, Ubuntu 24.04, Kubuntu e KDE neon:
+Everything is in the repositories of Linux Mint 22, Ubuntu 24.04, Kubuntu and KDE neon:
 
 ```bash
-# comuni
+# common
 sudo apt install virt-viewer python3-gi gir1.2-secret-1 gir1.2-notify-0.7
 # Cinnamon
 sudo apt install gir1.2-gtk-3.0 gir1.2-xapp-1.0
@@ -100,163 +102,163 @@ sudo apt install python3-pyqt6
 sudo apt install python3-pyqt5
 ```
 
-`install.sh` controlla quelli necessari per il desktop in uso e indica cosa manca. Su KDE basta
-una delle due versioni di PyQt: se manca quella della sessione, o se non si carica, l'installazione
-prosegue con l'altra e lo segnala.
+`install.sh` checks the ones required for the current desktop and reports what is missing. On KDE
+one of the two PyQt versions is enough: if the session's version is missing, or does not load, the installation
+continues with the other one and reports it.
 
-## Installazione
+## Installation
 
-Senza permessi di amministratore, solo per il tuo utente:
+Without administrator privileges, for your user only:
 
 ```bash
 ./install.sh
 ```
 
-Vengono installate sempre entrambe le interfacce; quella usata dipende dal desktop
-all'avvio. Per disinstallare: `./uninstall.sh` (con `--purge` elimini anche impostazioni e
-token).
+Both interfaces are always installed; the one used depends on the desktop
+at startup. To uninstall: `./uninstall.sh` (with `--purge` you also delete settings and
+tokens).
 
-### Pacchetto .deb
+### .deb package
 
-Per installare il programma per tutti gli utenti del sistema (Linux Mint, Ubuntu, Kubuntu,
-KDE neon) c'è il pacchetto Debian. Per crearlo, senza permessi di amministratore:
+To install the program for all users of the system (Linux Mint, Ubuntu, Kubuntu,
+KDE neon) there is a Debian package. To build it, without administrator privileges:
 
 ```bash
-packaging/deb/build-deb.sh --lint      # crea dist/pxstation-linux_<versione>_all.deb e lo controlla
+packaging/deb/build-deb.sh --lint      # builds dist/pxstation-linux_<version>_all.deb and checks it
 ```
 
-Per installarlo, con le dipendenze:
+To install it, with its dependencies:
 
 ```bash
 sudo apt install ./dist/pxstation-linux_0.3.2_all.deb
 ```
 
-Il pacchetto già pronto si scarica anche dalla pagina
-[Releases](https://github.com/LucaMaroglio/pxstation-linux/releases) su GitHub.
+The ready-made package can also be downloaded from the
+[Releases](https://github.com/LucaMaroglio/pxstation-linux/releases) page on GitHub.
 
-Per rimuoverlo: `sudo apt remove pxstation-linux`. Le impostazioni e i token nel
-portachiavi restano.
+To remove it: `sudo apt remove pxstation-linux`. Settings and tokens in the
+keyring are kept.
 
-Il pacchetto è `Architecture: all`: contiene solo Python e usa le librerie della
-distribuzione. Così l'interfaccia Qt usa la stessa versione di Qt della sessione di Plasma.
+The package is `Architecture: all`: it contains only Python and uses the libraries of the
+distribution. This way the Qt interface uses the same Qt version as the Plasma session.
 
-| Campo | Pacchetti |
+| Field | Packages |
 |---|---|
 | Depends | `virt-viewer`, `python3-gi`, `gir1.2-secret-1`, `gir1.2-notify-0.7`, `gir1.2-gtk-3.0` |
-| Recommends | `python3-pyqt6` o `python3-pyqt5`, il motore SVG di Qt, `xdg-desktop-portal` |
-| Suggests | `gir1.2-xapp-1.0` (icona nell'area di notifica di Cinnamon, già presente su Mint) |
+| Recommends | `python3-pyqt6` or `python3-pyqt5`, the Qt SVG engine, `xdg-desktop-portal` |
+| Suggests | `gir1.2-xapp-1.0` (Cinnamon notification area icon, already present on Mint) |
 
-Su Plasma 5 installa anche `python3-pyqt5`. Altrimenti apt sceglie PyQt6 e il programma
-funziona, ma senza lo stile di Plasma.
+On Plasma 5 also install `python3-pyqt5`. Otherwise apt chooses PyQt6 and the program
+works, but without the Plasma style.
 
-Il pacchetto installa i file in `/usr/share/pxstation-linux` e il comando
-`/usr/bin/pxstation-linux`. Aggiunge anche la voce di menu, le icone, i metadati AppStream e la
-pagina `man pxstation-linux`. Non usare insieme `install.sh` e il pacchetto: la voce di menu
-creata da `install.sh` in `~/.local` ha la precedenza su quella del pacchetto. Prima di
-installare il .deb, esegui `./uninstall.sh`.
+The package installs its files in `/usr/share/pxstation-linux` and the command
+`/usr/bin/pxstation-linux`. It also adds the menu entry, the icons, the AppStream metadata and the
+`man pxstation-linux` page. Do not use `install.sh` and the package together: the menu entry
+created by `install.sh` in `~/.local` takes precedence over the package one. Before
+installing the .deb, run `./uninstall.sh`.
 
-## Configurare Proxmox
+## Configuring Proxmox
 
-1. In Proxmox crea un token API: **Datacenter › Permissions › API Tokens**. Il token deve avere
-   **VM.Audit**, **VM.PowerMgmt** e **VM.Console**, per esempio il ruolo *PVEVMUser* su `/vms`.
-2. Nel programma apri **Preferenze › Proxmox › Aggiungi** e inserisci host, porta (8006), ID
-   del token (`utente@pve!nome`) e segreto.
-3. Se il certificato è autofirmato, confronta la sua impronta SHA-256 con quella in
-   **Proxmox › nodo › System › Certificates** prima di accettarla.
+1. In Proxmox, create an API token: **Datacenter › Permissions › API Tokens**. The token must have
+   **VM.Audit**, **VM.PowerMgmt** and **VM.Console**, for example the *PVEVMUser* role on `/vms`.
+2. In the program, open **Preferences › Proxmox › Add** and enter host, port (8006), token
+   ID (`user@pve!name`) and secret.
+3. If the certificate is self-signed, compare its SHA-256 fingerprint with the one in
+   **Proxmox › node › System › Certificates** before accepting it.
 
-Nelle VM: schermo **SPICE** e **spice-vdagent** (Linux) o **SPICE guest tools** (Windows).
+In the VMs: **SPICE** display and **spice-vdagent** (Linux) or **SPICE guest tools** (Windows).
 
-## Struttura del codice
+## Code structure
 
 ```
 pxstation/
-  main.py      sceglie l'interfaccia per il desktop
-  core/        tutto ciò che è condiviso, senza codice grafico:
-               API Proxmox e TLS, sessioni remote-viewer e riconnessione, impostazioni,
-               portachiavi, notifiche, contenuto dei menu, testi
-               (controller.py è il punto d'incontro con le interfacce)
-  gtk/         interfaccia GTK 3 (Cinnamon)
-  qt/          interfaccia Qt (KDE Plasma): binding.py sceglie PyQt5 o PyQt6
-data/          file .desktop, metainfo AppStream, icone, traduzioni
-packaging/deb/ script e file del pacchetto Debian (build-deb.sh)
+  main.py      picks the interface for the desktop
+  core/        everything that is shared, with no graphical code:
+               Proxmox API and TLS, remote-viewer sessions and reconnection, settings,
+               keyring, notifications, menu contents, texts
+               (controller.py is the meeting point with the interfaces)
+  gtk/         GTK 3 interface (Cinnamon)
+  qt/          Qt interface (KDE Plasma): binding.py picks PyQt5 or PyQt6
+data/          .desktop file, AppStream metainfo, icons, translations
+packaging/deb/ Debian package scripts and files (build-deb.sh)
 ```
 
-Le interfacce si limitano a disegnare. Azioni, testi e voci dei menu arrivano da `core`, così
-le due versioni si comportano allo stesso modo e una correzione vale per entrambe. Un test
-verifica che `core` non importi né GTK né Qt.
+The interfaces only draw. Actions, texts and menu entries come from `core`, so
+the two versions behave the same way and a fix applies to both. A test
+checks that `core` imports neither GTK nor Qt.
 
-Qt su Linux usa il ciclo di eventi di GLib, quindi il nucleo (timer, processi, D-Bus via
-Gio) funziona uguale sotto entrambe le interfacce. Anche l'istanza unica e il passaggio dei
-file `.vv` usano lo stesso nome D-Bus.
+Qt on Linux uses the GLib event loop, so the core (timers, processes, D-Bus via
+Gio) works the same under both interfaces. The single instance and the hand-off of
+`.vv` files also use the same D-Bus name.
 
-## Come riconosce le cadute di connessione
+## How it detects dropped connections
 
-remote-viewer viene avviato con `G_MESSAGES_DEBUG=virt-viewer` e il suo output finisce in un
-file privato. Dall'ordine dei messaggi si distingue:
+remote-viewer is started with `G_MESSAGES_DEBUG=virt-viewer` and its output goes to a
+private file. The order of the messages tells apart:
 
-- **caduta lato server**: `main channel: closed` arriva prima dello smontaggio dei canali;
-- **chiusura da parte tua**: remote-viewer smonta prima i canali (`zap main channel`);
-- **errore di connessione** o di autenticazione, prima che la sessione si apra.
+- **server-side drop**: `main channel: closed` arrives before the channels are torn down;
+- **closed by you**: remote-viewer tears down the channels first (`zap main channel`);
+- **connection error** or authentication error, before the session opens.
 
-La logica è stata verificata con remote-viewer 11.0.
+The logic has been verified with remote-viewer 11.0.
 
-## Sviluppo
+## Development
 
 ```bash
-python3 -m unittest discover -s tests -t . -v                     # test
-python3 tests/fake_proxmox.py --port 18006                       # finto Proxmox
+python3 -m unittest discover -s tests -t . -v                     # tests
+python3 tests/fake_proxmox.py --port 18006                       # fake Proxmox
 LSC_UI=qt LSC_QT=5 LSC_DEBUG=1 XDG_CONFIG_HOME=/tmp/lsc ./bin/pxstation-linux
 ```
 
-Attenzione: il programma è a istanza unica (nome D-Bus `org.linuxspiceclient.LinuxSpiceClient`).
-Se la copia installata è in esecuzione, una copia di sviluppo avviata nella stessa sessione le
-passa le richieste invece di partire. Prima di provare, chiudi la copia installata.
+Note: the program is single-instance (D-Bus name `org.linuxspiceclient.LinuxSpiceClient`).
+If the installed copy is running, a development copy started in the same session
+passes its requests to it instead of starting. Before testing, close the installed copy.
 
-Se l'icona nell'area di notifica è attiva, chiudere la finestra non chiude il programma, che
-resta nell'area di notifica. Per uscire usa **Esci** (menu dell'icona o Ctrl+Q). Da terminale
-basta Ctrl+C: SIGINT, SIGTERM e SIGHUP chiudono il programma come **Esci** con «Lascia aperte»,
-quindi le finestre di remote-viewer restano aperte.
+If the notification area icon is enabled, closing the window does not quit the program, which
+stays in the notification area. To exit use **Quit** (icon menu or Ctrl+Q). From a terminal
+Ctrl+C is enough: SIGINT, SIGTERM and SIGHUP close the program like **Quit** with “Leave Open”,
+so the remote-viewer windows stay open.
 
-`tests/fake_proxmox.py` simula l'API (token `test@pve!spice`, segreto
-`11111111-2222-3333-4444-555555555555`) con vere VM QEMU che espongono SPICE. Con
-`GET /test/drop/<vmid>` simula una caduta della connessione.
+`tests/fake_proxmox.py` simulates the API (token `test@pve!spice`, secret
+`11111111-2222-3333-4444-555555555555`) with real QEMU VMs exposing SPICE. With
+`GET /test/drop/<vmid>` it simulates a dropped connection.
 
-Per provare su KDE segui [docs/VERIFICA-KDE.md](docs/VERIFICA-KDE.md).
+To test on KDE follow [docs/VERIFICA-KDE.md](docs/VERIFICA-KDE.md).
 
-## Lingua dell'interfaccia
+## Interface language
 
-L'interfaccia è in **inglese** e **italiano** (stesse regole di PxStation Mac). In
-**Preferenze › Generale › Lingua** si sceglie la lingua oppure «Predefinita di sistema»: in quel caso
-vale la prima lingua supportata fra `LANGUAGE`, `LC_ALL`, `LC_MESSAGES` e `LANG`, e se nessuna è
-supportata si usa l'inglese. Il cambio vale dal riavvio successivo del programma.
+The interface is in **English** and **Italian** (same rules as PxStation Mac). In
+**Preferences › General › Language** you choose the language or “System default”: in that case
+the first supported language among `LANGUAGE`, `LC_ALL`, `LC_MESSAGES` and `LANG` applies, and if none is
+supported English is used. The change takes effect the next time the program starts.
 
-I testi nel codice sono in inglese e passano da `_()` (`pxstation/core/i18n.py`); le
-traduzioni stanno in `data/locale/<lingua>.json`. Per aggiungere una lingua basta un nuovo file
-con le stesse chiavi di `it.json`: compare da solo nelle preferenze. `tests/test_i18n.py` verifica
-che il catalogo italiano contenga tutti i testi.
+The texts in the code are in English and go through `_()` (`pxstation/core/i18n.py`); the
+translations are in `data/locale/<language>.json`. To add a language, a new file
+with the same keys as `it.json` is enough: it shows up in the preferences by itself. `tests/test_i18n.py` checks
+that the Italian catalogue contains all the texts.
 
-## Novità di PxStation Linux 0.3.2
+## What's new in PxStation Linux 0.3.2
 
-- **Pacchetto .deb** per Linux Mint, Ubuntu, Kubuntu e KDE neon (`packaging/deb/build-deb.sh`),
-  con voce di menu, icone, metadati AppStream e pagina `man`.
-- **PyQt5 o PyQt6 solo se funziona davvero**: un pacchetto PyQt installato ma guasto (per esempio
-  il PyQt6 di KDE neon per Python 3.12) non blocca più l'avvio. Il programma e `install.sh`
-  ripiegano sull'altra versione di Qt, o su GTK, e lo segnalano.
-- **Ctrl+C, SIGTERM e SIGHUP chiudono il programma** come **Esci**, lasciando aperte le finestre
-  di remote-viewer. Prima, avviato da terminale, il programma non si fermava.
-- Il pacchetto Python si chiama ora `pxstation` (prima `linux_spice_client`). Impostazioni,
-  token e identificativi D-Bus non cambiano.
-- Test: i test con i testi italiani non dipendono più dall'ordine di esecuzione.
+- **.deb package** for Linux Mint, Ubuntu, Kubuntu and KDE neon (`packaging/deb/build-deb.sh`),
+  with menu entry, icons, AppStream metadata and `man` page.
+- **PyQt5 or PyQt6 only if it really works**: a PyQt package that is installed but broken (for example
+  KDE neon's PyQt6 for Python 3.12) no longer blocks startup. The program and `install.sh`
+  fall back to the other Qt version, or to GTK, and report it.
+- **Ctrl+C, SIGTERM and SIGHUP close the program** like **Quit**, leaving the remote-viewer
+  windows open. Before, when started from a terminal, the program did not stop.
+- The Python package is now called `pxstation` (previously `linux_spice_client`). Settings,
+  tokens and D-Bus identifiers do not change.
+- Tests: the tests with Italian texts no longer depend on the execution order.
 
-## Novità di PxStation Linux 0.3.1
+## What's new in PxStation Linux 0.3.1
 
-- Nuovo nome (PxStation Linux), icona e logo; box Informazioni con nome, versione e «2026 - Luca Maroglio».
-- Interfaccia in inglese e italiano con scelta della lingua nelle preferenze.
-- Le impostazioni della versione precedente (`~/.config/linux-spice-client`) vengono copiate al primo
-  avvio; i token restano nel portachiavi. La vecchia installazione (`~/.local/share/linux-spice-client`)
-  va rimossa con l'`uninstall.sh` della versione precedente.
+- New name (PxStation Linux), icon and logo; About box with name, version and “2026 - Luca Maroglio”.
+- Interface in English and Italian with language selection in the preferences.
+- The settings of the previous version (`~/.config/linux-spice-client`) are copied on first
+  launch; the tokens stay in the keyring. The old installation (`~/.local/share/linux-spice-client`)
+  must be removed with the `uninstall.sh` of the previous version.
 
-## Licenza
+## Licence
 
-MIT. Interfaccia, logica Proxmox e icona originale derivano da macos-spice-client © Paweł Więcaszek
-(MIT): vedi `NOTICE`. Modifiche di PxStation Linux © 2026 Luca Maroglio.
+MIT. Interface, Proxmox logic and original icon derive from macos-spice-client © Paweł Więcaszek
+(MIT): see `NOTICE`. PxStation Linux changes © 2026 Luca Maroglio.
