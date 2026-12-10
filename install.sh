@@ -31,9 +31,23 @@ import gi
 gi.require_version("Secret", "1"); gi.require_version("Notify", "0.7")
 from gi.repository import Secret, Notify
 PY
+qt_usable() { python3 -c "import PyQt$1.QtCore, PyQt$1.QtGui, PyQt$1.QtWidgets" 2>/dev/null; }
+qt_present() { python3 -c "import importlib.util, sys; sys.exit(importlib.util.find_spec('PyQt$1') is None)" 2>/dev/null; }
 if [ "$INTERFACE" = qt ]; then
-    case "${LSC_QT:-${KDE_SESSION_VERSION:-6}}" in 5) QT=5 ;; *) QT=6 ;; esac
-    if python3 -c "import PyQt$QT.QtWidgets" 2>/dev/null; then
+    case "${LSC_QT:-${KDE_SESSION_VERSION:-6}}" in 5) QT=5; OTHER=6 ;; *) QT=6; OTHER=5 ;; esac
+    # Same rule as the program (core/environment.py): the Qt version of the session, else
+    # the other one with a warning. A package can be installed but unusable (KDE neon has
+    # shipped PyQt6 with extension modules Python 3.12 does not load).
+    if ! qt_usable "$QT" && qt_usable "$OTHER"; then
+        if qt_present "$QT"; then
+            echo "Attenzione: PyQt$QT è installato ma non si carica (pacchetto incompleto o danneggiato)."
+        else
+            echo "Attenzione: PyQt$QT non è installato (consigliato: sudo apt install python3-pyqt$QT)."
+        fi
+        echo "Uso Qt $OTHER: funziona, ma è meno integrato con questa sessione di Plasma (stile e finestre di dialogo)."
+        QT=$OTHER
+    fi
+    if qt_usable "$QT"; then
         # Breeze and most icon themes are SVG: without Qt's SVG icon engine buttons lose
         # their icons (Plasma itself always has it, but for its own Qt version only).
         python3 - "$QT" <<'PY' 2>/dev/null || missing="$missing libqt${QT}svg${QT}"
@@ -44,6 +58,10 @@ info = core.QLibraryInfo
 plugins = info.path(info.LibraryPath.PluginsPath) if qt == "6" else info.location(info.PluginsPath)
 sys.exit(0 if os.path.exists(os.path.join(plugins, "iconengines", "libqsvgicon.so")) else 1)
 PY
+    elif qt_present "$QT"; then
+        echo "PyQt$QT è installato ma non si carica (pacchetto incompleto o danneggiato) e PyQt$OTHER non è disponibile."
+        echo "Reinstalla python3-pyqt$QT oppure installa python3-pyqt$OTHER."
+        exit 1
     else
         missing="$missing python3-pyqt$QT"
     fi

@@ -66,6 +66,13 @@ finestre di dialogo di KDE. Il programma la sceglie da `KDE_SESSION_VERSION`; pe
 comunque il tema di icone di Plasma e apre i file con la finestra di KDE tramite il portale
 (xdg-desktop-portal-kde), ma lo stile resta quello generico di Qt.
 
+Una versione conta come disponibile solo se il pacchetto contiene davvero `QtCore`, `QtGui` e
+`QtWidgets` e questi si caricano. Un pacchetto installato ma guasto viene trattato come mancante,
+con un avviso che lo distingue. Per esempio KDE neon ha distribuito `python3-pyqt6` per Python 3.12
+con moduli `*.cpython-312-abi3-*.so`, che Python non carica. Sia il programma sia `install.sh`
+ripiegano allora sull'altra versione, se c'è. Se nessuna delle due si carica, il programma usa
+l'interfaccia GTK.
+
 **Integrazione con Plasma 6 su Wayland**
 - Le finestre portano l'id del file `.desktop` (app_id): icona e voce nel task manager corrette.
 - Quando un `.vv` arriva dal browser, oppure si riavvia il programma o si usa un'azione rapida,
@@ -93,7 +100,9 @@ sudo apt install python3-pyqt6
 sudo apt install python3-pyqt5
 ```
 
-`install.sh` controlla quelli necessari per il desktop in uso e indica cosa manca.
+`install.sh` controlla quelli necessari per il desktop in uso e indica cosa manca. Su KDE basta
+una delle due versioni di PyQt: se manca quella della sessione, o se non si carica, l'installazione
+prosegue con l'altra e lo segnala.
 
 ## Installazione
 

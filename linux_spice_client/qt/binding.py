@@ -14,7 +14,7 @@ import importlib
 import logging
 import os
 
-from ..core.environment import choose_qt_binding
+from ..core.environment import QT_MODULES, choose_qt_binding, qt_bindings
 from ..core.i18n import _
 
 log = logging.getLogger(__name__)
@@ -25,8 +25,25 @@ if QT_MAJOR is None:
 if _warning:
     log.warning(_warning)
 
+
+def _load(major: int) -> list:
+    return [importlib.import_module(f"PyQt{major}.{name}") for name in QT_MODULES]
+
+
+try:
+    _MODULES = _load(QT_MAJOR)
+except ImportError as error:
+    # The modules are there but don't load (e.g. a Qt library is missing): the other
+    # binding, if usable, still gives a working interface.
+    _other = next((major for major in qt_bindings() if major != QT_MAJOR), None)
+    if _other is None:
+        raise
+    log.warning(_("PyQt{major} cannot be loaded ({error}): using PyQt{other}.").format(
+        major=QT_MAJOR, error=error, other=_other))
+    QT_MAJOR = _other
+    _MODULES = _load(QT_MAJOR)
+
 _PACKAGE = f"PyQt{QT_MAJOR}"
-_MODULES = [importlib.import_module(f"{_PACKAGE}.{name}") for name in ("QtCore", "QtGui", "QtWidgets")]
 QtCore, QtGui, QtWidgets = _MODULES
 QT_VERSION = QtCore.QT_VERSION_STR
 

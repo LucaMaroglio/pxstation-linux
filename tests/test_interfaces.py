@@ -12,7 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from linux_spice_client.core import i18n  # noqa: E402
 
-i18n.load("it")  # the labels expected below are the Italian texts
+i18n.load("it")  # some texts are module constants: import the core in Italian
 
 from linux_spice_client.core import environment  # noqa: E402
 from linux_spice_client.core.controller import Controller, MenuEntry  # noqa: E402
@@ -87,6 +87,58 @@ class QtBindingChoiceTests(unittest.TestCase):
         self.assertEqual(self.choose({"KDE_SESSION_VERSION": "6"}, available=()), (None, None))
 
 
+class QtBindingDetectionTests(unittest.TestCase):
+    """A PyQt package can be installed and still unusable (KDE neon's PyQt6 for Python 3.12
+    has extension modules named *.cpython-312-abi3-*.so, which Python does not load)."""
+
+    def detect(self, present):
+        def find_spec(name):
+            return object() if name in present else None
+        with mock.patch.object(environment.importlib.util, "find_spec", side_effect=find_spec):
+            return environment.qt_installed(), environment.qt_bindings()
+
+    @staticmethod
+    def package(major, complete=True):
+        names = [f"PyQt{major}"]
+        if complete:
+            names += [f"PyQt{major}.{name}" for name in environment.QT_MODULES]
+        return names
+
+    def test_both_usable(self):
+        self.assertEqual(self.detect(self.package(6) + self.package(5)), ([6, 5], [6, 5]))
+
+    def test_broken_package_is_not_usable(self):
+        self.assertEqual(self.detect(self.package(6, complete=False) + self.package(5)), ([6, 5], [5]))
+        partial = self.package(6, complete=False) + ["PyQt6.QtCore"]
+        self.assertEqual(self.detect(partial), ([6], []))
+
+    def test_find_spec_errors_mean_missing(self):
+        with mock.patch.object(environment.importlib.util, "find_spec", side_effect=ValueError):
+            self.assertEqual(environment.qt_bindings(), [])
+
+    def test_broken_preferred_binding_falls_back_with_warning(self):
+        i18n.load("en")
+        env = {"KDE_SESSION_VERSION": "6", "XDG_CURRENT_DESKTOP": "KDE"}
+        with mock.patch.dict(os.environ, env, clear=True), \
+                mock.patch.object(environment, "qt_installed", return_value=[6, 5]), \
+                mock.patch.object(environment, "qt_bindings", return_value=[5]):
+            major, warning = environment.choose_qt_binding()
+            self.assertEqual(environment.choose_interface(), ("qt", None))
+        self.assertEqual(major, 5)
+        self.assertIn("cannot be loaded", warning)
+        self.assertIn("python3-pyqt6", warning)
+
+    def test_broken_only_binding_uses_gtk(self):
+        i18n.load("en")
+        env = {"KDE_SESSION_VERSION": "6", "XDG_CURRENT_DESKTOP": "KDE"}
+        with mock.patch.dict(os.environ, env, clear=True), \
+                mock.patch.object(environment, "qt_installed", return_value=[6]), \
+                mock.patch.object(environment, "qt_bindings", return_value=[]):
+            interface, warning = environment.choose_interface()
+        self.assertEqual(interface, "gtk")
+        self.assertIn("cannot be loaded", warning)
+
+
 class DesktopActionTests(unittest.TestCase):
     def test_action_argument(self):
         from linux_spice_client.core import remote
@@ -120,7 +172,16 @@ class FakeSession:
         self.reconnect_now = self.cancel_reconnect = self.disconnect = lambda: None
 
 
-class ControllerLogicTests(unittest.TestCase):
+class ItalianTestCase(unittest.TestCase):
+    """The labels expected below are the Italian texts. Load the catalog for each test:
+    other test modules (test_i18n) switch the language back to English."""
+
+    def setUp(self):
+        i18n.load("it")
+        self.addCleanup(i18n.load, "en")
+
+
+class ControllerLogicTests(ItalianTestCase):
     def test_row_action(self):
         vm = lambda status: ProxmoxVM(100, "vm", "pve", status)  # noqa: E731
         self.assertEqual(Controller.row_action(vm("running"), None), ("Connetti", "connect"))
@@ -156,7 +217,7 @@ class ControllerLogicTests(unittest.TestCase):
         self.assertTrue(isinstance(ended_file[0], MenuEntry) and not ended_file[0].sensitive)
 
 
-class NotificationTests(unittest.TestCase):
+class NotificationTests(ItalianTestCase):
     """A "session ended" notification has buttons and never expires, so it must disappear
     as soon as the session runs again or is gone."""
 
