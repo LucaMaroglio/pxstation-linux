@@ -12,13 +12,13 @@ import unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-from linux_spice_client.core import i18n  # noqa: E402
+from pxstation.core import i18n  # noqa: E402
 
 
 def source_texts() -> set[str]:
     """Every literal passed to _() in the package."""
     texts = set()
-    for folder, _dirs, files in os.walk(os.path.join(ROOT, "linux_spice_client")):
+    for folder, _dirs, files in os.walk(os.path.join(ROOT, "pxstation")):
         for name in files:
             if not name.endswith(".py"):
                 continue

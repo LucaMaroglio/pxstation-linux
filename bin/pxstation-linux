@@ -6,6 +6,6 @@ import sys
 HERE = os.path.dirname(os.path.realpath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 
-from linux_spice_client.main import main  # noqa: E402
+from pxstation.main import main  # noqa: E402
 
 sys.exit(main())

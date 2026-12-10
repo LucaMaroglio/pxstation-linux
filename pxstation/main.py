@@ -13,7 +13,7 @@ def main(argv: list[str] | None = None) -> int:
     argv = list(argv if argv is not None else sys.argv)
     logging.basicConfig(level=logging.DEBUG if os.environ.get("LSC_DEBUG") else logging.WARNING,
                         format="%(name)s: %(message)s")
-    log = logging.getLogger("linux_spice_client")
+    log = logging.getLogger("pxstation")
 
     # Interface language first: some texts are module constants of the modules below.
     from .core import i18n

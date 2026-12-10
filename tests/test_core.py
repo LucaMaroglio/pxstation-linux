@@ -12,8 +12,8 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from linux_spice_client.core import proxmox, vvfile  # noqa: E402
-from linux_spice_client.core.session import Outcome, ReconnectPolicy, ViewerLog  # noqa: E402
+from pxstation.core import proxmox, vvfile  # noqa: E402
+from pxstation.core.session import Outcome, ReconnectPolicy, ViewerLog  # noqa: E402
 
 PROXMOX_VV = (
     "﻿[virt-viewer]\r\n"

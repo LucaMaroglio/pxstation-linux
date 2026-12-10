@@ -10,14 +10,14 @@ from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from linux_spice_client.core import i18n  # noqa: E402
+from pxstation.core import i18n  # noqa: E402
 
 i18n.load("it")  # some texts are module constants: import the core in Italian
 
-from linux_spice_client.core import environment  # noqa: E402
-from linux_spice_client.core.controller import Controller, MenuEntry  # noqa: E402
-from linux_spice_client.core.proxmox import ProxmoxVM  # noqa: E402
-from linux_spice_client.core.session import EndKind, State  # noqa: E402
+from pxstation.core import environment  # noqa: E402
+from pxstation.core.controller import Controller, MenuEntry  # noqa: E402
+from pxstation.core.proxmox import ProxmoxVM  # noqa: E402
+from pxstation.core.session import EndKind, State  # noqa: E402
 
 
 class InterfaceChoiceTests(unittest.TestCase):
@@ -141,13 +141,13 @@ class QtBindingDetectionTests(unittest.TestCase):
 
 class DesktopActionTests(unittest.TestCase):
     def test_action_argument(self):
-        from linux_spice_client.core import remote
+        from pxstation.core import remote
         self.assertEqual(remote.take_action_argument(["lsc", "--action=vm-list"]), (["lsc"], "vm-list"))
         self.assertEqual(remote.take_action_argument(["lsc", "--action=rm-rf", "a.vv"]), (["lsc", "a.vv"], None))
         self.assertEqual(remote.take_action_argument(["lsc", "a.vv"]), (["lsc", "a.vv"], None))
 
     def test_desktop_file_actions_exist(self):
-        from linux_spice_client.core import remote
+        from pxstation.core import remote
         path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data",
                             "org.linuxspiceclient.LinuxSpiceClient.desktop.in")
         with open(path, encoding="utf-8") as handle:
@@ -260,7 +260,7 @@ class NotificationTests(ItalianTestCase):
 
 class CoreHasNoToolkitTests(unittest.TestCase):
     def test_core_imports_no_gui_toolkit(self):
-        core = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "linux_spice_client", "core")
+        core = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "pxstation", "core")
         for name in os.listdir(core):
             if name.endswith(".py"):
                 with open(os.path.join(core, name), encoding="utf-8") as handle:

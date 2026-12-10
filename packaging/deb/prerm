@@ -1,0 +1,11 @@
+#!/bin/sh
+set -e
+
+# Remove what postinst byte-compiled.
+if command -v py3clean >/dev/null 2>&1; then
+    py3clean -p pxstation-linux
+else
+    find /usr/share/pxstation-linux -type d -name __pycache__ -prune -exec rm -rf {} +
+fi
+
+exit 0

@@ -26,6 +26,7 @@ from gi.repository import Gio, GLib
 from .. import APP_ID, APP_NAME, APP_SLUG, COPYRIGHT, VERSION
 from ..core import environment, i18n, portal, remote
 from ..core.controller import Controller
+from ..core.util import quit_on_signals
 from . import binding
 from .binding import (QApplication, QEventLoop, QFileDialog, QIcon, QLocale, QMenu, QMessageBox,
                       QSystemTrayIcon, QTimer, QTranslator)
@@ -111,6 +112,7 @@ class Application:
         else:
             self.controller.activate()
         self._check_keepalive()
+        quit_on_signals(self.quit_app)
         code = self.qapp.exec()
         self.controller.shutdown()
         return code

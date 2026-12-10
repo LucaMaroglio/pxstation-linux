@@ -1,0 +1,53 @@
+.TH PXSTATION-LINUX 1 "@DATE@" "PxStation Linux @VERSION@" "User Commands"
+.SH NAME
+pxstation-linux \- SPICE client for Proxmox VE virtual machines
+.SH SYNOPSIS
+.B pxstation-linux
+[\fB\-\-action=\fIACTION\fR]
+[\fIFILE.vv\fR ...]
+.SH DESCRIPTION
+.B pxstation-linux
+lists the virtual machines of the configured Proxmox VE servers, starts and
+stops them and opens their SPICE display in
+.BR remote-viewer (1).
+When the connection drops it reconnects automatically with a new ticket.
+.PP
+The program runs as a single instance: a second start passes its files or its
+action to the running one. Given \fI.vv\fR files, it opens them.
+.SH OPTIONS
+.TP
+.BI \-\-action= ACTION
+Ask the program (the running instance, if any) to do
+.IR ACTION :
+.BR vm-list ,
+.BR open-file ,
+.BR preferences ,
+.B about
+or
+.BR quit .
+.SH ENVIRONMENT
+.TP
+.B LSC_UI
+.B qt
+or
+.B gtk
+forces the interface (default: Qt on KDE Plasma, GTK elsewhere).
+.TP
+.B LSC_QT
+.B 5
+or
+.B 6
+forces the PyQt version (default: the Qt version of the Plasma session).
+.TP
+.B LSC_DEBUG
+Any value prints debug messages.
+.SH SIGNALS
+SIGINT, SIGTERM and SIGHUP quit the program; open remote-viewer windows stay open.
+.SH FILES
+.TP
+.I ~/.config/pxstation-linux/
+Settings. API token secrets are kept in the keyring (KWallet or GNOME Keyring).
+.SH SEE ALSO
+.BR remote-viewer (1)
+.SH AUTHOR
+Luca Maroglio. PxStation Linux is a fork of macos-spice-client by Paweł Więcaszek.

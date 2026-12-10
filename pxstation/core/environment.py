@@ -1,7 +1,7 @@
 """Which desktop we run on, and which interface to use there.
 
-* KDE Plasma → Qt interface (``linux_spice_client.qt``)
-* everything else (Cinnamon first) → GTK interface (``linux_spice_client.gtk``)
+* KDE Plasma → Qt interface (``pxstation.qt``)
+* everything else (Cinnamon first) → GTK interface (``pxstation.gtk``)
 
 ``LSC_UI=gtk`` or ``LSC_UI=qt`` forces one.
 

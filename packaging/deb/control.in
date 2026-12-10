@@ -1,0 +1,20 @@
+Package: pxstation-linux
+Version: @VERSION@
+Architecture: all
+Maintainer: Luca Maroglio <231690357+LucaMaroglio@users.noreply.github.com>
+Installed-Size: @SIZE@
+Depends: python3 (>= 3.10), python3-gi, gir1.2-glib-2.0, gir1.2-secret-1, gir1.2-notify-0.7, gir1.2-gtk-3.0, virt-viewer
+Recommends: python3-pyqt6 | python3-pyqt5, libqt6svg6 | libqt5svg5, xdg-desktop-portal
+Suggests: gir1.2-xapp-1.0
+Section: net
+Priority: optional
+Homepage: https://github.com/LucaMaroglio/pxstation-linux
+Description: SPICE client for Proxmox VE virtual machines
+ PxStation Linux lists the virtual machines of your Proxmox VE servers,
+ starts and stops them and opens their SPICE display in remote-viewer with
+ one click. When the connection drops it reconnects automatically with a
+ fresh ticket from the Proxmox API.
+ .
+ One program, two interfaces: Qt (PyQt6 or PyQt5) on KDE Plasma, GTK 3 on
+ Cinnamon and other desktops. API token secrets are kept in the system
+ keyring through libsecret.

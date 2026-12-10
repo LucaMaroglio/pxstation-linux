@@ -19,6 +19,7 @@ except (ValueError, ImportError):
 
 from .. import APP_ID, APP_NAME, APP_SLUG, COPYRIGHT, DATA_DIR, UPSTREAM_URL, VERSION  # noqa: E402
 from ..core.controller import Controller, MenuEntry  # noqa: E402
+from ..core.util import quit_on_signals  # noqa: E402
 
 
 class Application(Gtk.Application):
@@ -70,6 +71,7 @@ class Application(Gtk.Application):
         self.set_accels_for_action("app.quit", ["<Control>q"])
         self.set_accels_for_action("app.preferences", ["<Control>comma"])
         self.update_tray()
+        quit_on_signals(self.quit_app)
 
     def do_activate(self):
         action, self._pending_action = self._pending_action, None

@@ -13,7 +13,7 @@ import os
 APP_ID = "org.linuxspiceclient.LinuxSpiceClient"
 APP_NAME = "PxStation Linux"
 APP_SLUG = "pxstation-linux"
-VERSION = "0.3.1"
+VERSION = "0.3.2"
 COPYRIGHT = "2026 - Luca Maroglio"
 UPSTREAM_URL = "https://github.com/pawelwiecaszek/macos-spice-client"  # this program is a fork of it
 

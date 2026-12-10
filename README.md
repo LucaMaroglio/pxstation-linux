@@ -116,6 +116,45 @@ Vengono installate sempre entrambe le interfacce; quella usata dipende dal deskt
 all'avvio. Per disinstallare: `./uninstall.sh` (con `--purge` elimini anche impostazioni e
 token).
 
+### Pacchetto .deb
+
+Per installare il programma per tutti gli utenti del sistema (Linux Mint, Ubuntu, Kubuntu,
+KDE neon) c'è il pacchetto Debian. Per crearlo, senza permessi di amministratore:
+
+```bash
+packaging/deb/build-deb.sh --lint      # crea dist/pxstation-linux_<versione>_all.deb e lo controlla
+```
+
+Per installarlo, con le dipendenze:
+
+```bash
+sudo apt install ./dist/pxstation-linux_0.3.2_all.deb
+```
+
+Il pacchetto già pronto si scarica anche dalla pagina
+[Releases](https://github.com/LucaMaroglio/pxstation-linux/releases) su GitHub.
+
+Per rimuoverlo: `sudo apt remove pxstation-linux`. Le impostazioni e i token nel
+portachiavi restano.
+
+Il pacchetto è `Architecture: all`: contiene solo Python e usa le librerie della
+distribuzione. Così l'interfaccia Qt usa la stessa versione di Qt della sessione di Plasma.
+
+| Campo | Pacchetti |
+|---|---|
+| Depends | `virt-viewer`, `python3-gi`, `gir1.2-secret-1`, `gir1.2-notify-0.7`, `gir1.2-gtk-3.0` |
+| Recommends | `python3-pyqt6` o `python3-pyqt5`, il motore SVG di Qt, `xdg-desktop-portal` |
+| Suggests | `gir1.2-xapp-1.0` (icona nell'area di notifica di Cinnamon, già presente su Mint) |
+
+Su Plasma 5 installa anche `python3-pyqt5`. Altrimenti apt sceglie PyQt6 e il programma
+funziona, ma senza lo stile di Plasma.
+
+Il pacchetto installa i file in `/usr/share/pxstation-linux` e il comando
+`/usr/bin/pxstation-linux`. Aggiunge anche la voce di menu, le icone, i metadati AppStream e la
+pagina `man pxstation-linux`. Non usare insieme `install.sh` e il pacchetto: la voce di menu
+creata da `install.sh` in `~/.local` ha la precedenza su quella del pacchetto. Prima di
+installare il .deb, esegui `./uninstall.sh`.
+
 ## Configurare Proxmox
 
 1. In Proxmox crea un token API: **Datacenter › Permissions › API Tokens**. Il token deve avere
@@ -130,7 +169,7 @@ Nelle VM: schermo **SPICE** e **spice-vdagent** (Linux) o **SPICE guest tools** 
 ## Struttura del codice
 
 ```
-linux_spice_client/
+pxstation/
   main.py      sceglie l'interfaccia per il desktop
   core/        tutto ciò che è condiviso, senza codice grafico:
                API Proxmox e TLS, sessioni remote-viewer e riconnessione, impostazioni,
@@ -138,6 +177,8 @@ linux_spice_client/
                (controller.py è il punto d'incontro con le interfacce)
   gtk/         interfaccia GTK 3 (Cinnamon)
   qt/          interfaccia Qt (KDE Plasma): binding.py sceglie PyQt5 o PyQt6
+data/          file .desktop, metainfo AppStream, icone, traduzioni
+packaging/deb/ script e file del pacchetto Debian (build-deb.sh)
 ```
 
 Le interfacce si limitano a disegnare. Azioni, testi e voci dei menu arrivano da `core`, così
@@ -171,6 +212,11 @@ Attenzione: il programma è a istanza unica (nome D-Bus `org.linuxspiceclient.Li
 Se la copia installata è in esecuzione, una copia di sviluppo avviata nella stessa sessione le
 passa le richieste invece di partire. Prima di provare, chiudi la copia installata.
 
+Se l'icona nell'area di notifica è attiva, chiudere la finestra non chiude il programma, che
+resta nell'area di notifica. Per uscire usa **Esci** (menu dell'icona o Ctrl+Q). Da terminale
+basta Ctrl+C: SIGINT, SIGTERM e SIGHUP chiudono il programma come **Esci** con «Lascia aperte»,
+quindi le finestre di remote-viewer restano aperte.
+
 `tests/fake_proxmox.py` simula l'API (token `test@pve!spice`, segreto
 `11111111-2222-3333-4444-555555555555`) con vere VM QEMU che espongono SPICE. Con
 `GET /test/drop/<vmid>` simula una caduta della connessione.
@@ -184,10 +230,23 @@ L'interfaccia è in **inglese** e **italiano** (stesse regole di PxStation Mac).
 vale la prima lingua supportata fra `LANGUAGE`, `LC_ALL`, `LC_MESSAGES` e `LANG`, e se nessuna è
 supportata si usa l'inglese. Il cambio vale dal riavvio successivo del programma.
 
-I testi nel codice sono in inglese e passano da `_()` (`linux_spice_client/core/i18n.py`); le
+I testi nel codice sono in inglese e passano da `_()` (`pxstation/core/i18n.py`); le
 traduzioni stanno in `data/locale/<lingua>.json`. Per aggiungere una lingua basta un nuovo file
 con le stesse chiavi di `it.json`: compare da solo nelle preferenze. `tests/test_i18n.py` verifica
 che il catalogo italiano contenga tutti i testi.
+
+## Novità di PxStation Linux 0.3.2
+
+- **Pacchetto .deb** per Linux Mint, Ubuntu, Kubuntu e KDE neon (`packaging/deb/build-deb.sh`),
+  con voce di menu, icone, metadati AppStream e pagina `man`.
+- **PyQt5 o PyQt6 solo se funziona davvero**: un pacchetto PyQt installato ma guasto (per esempio
+  il PyQt6 di KDE neon per Python 3.12) non blocca più l'avvio. Il programma e `install.sh`
+  ripiegano sull'altra versione di Qt, o su GTK, e lo segnalano.
+- **Ctrl+C, SIGTERM e SIGHUP chiudono il programma** come **Esci**, lasciando aperte le finestre
+  di remote-viewer. Prima, avviato da terminale, il programma non si fermava.
+- Il pacchetto Python si chiama ora `pxstation` (prima `linux_spice_client`). Impostazioni,
+  token e identificativi D-Bus non cambiano.
+- Test: i test con i testi italiani non dipendono più dall'ordine di esecuzione.
 
 ## Novità di PxStation Linux 0.3.1
 

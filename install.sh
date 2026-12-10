@@ -85,7 +85,7 @@ fi
 echo "Installazione in $PREFIX"
 rm -rf "$PREFIX"
 mkdir -p "$PREFIX" "$BIN" "$APPS" "$ICONS"
-cp -r "$SRC/linux_spice_client" "$SRC/bin" "$PREFIX/"
+cp -r "$SRC/pxstation" "$SRC/bin" "$PREFIX/"
 mkdir -p "$PREFIX/data"
 cp -r "$SRC/data/icons" "$SRC/data/locale" "$PREFIX/data/"
 find "$PREFIX" -name '__pycache__' -type d -prune -exec rm -rf {} +

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright 2026 Luca Maroglio -->
+<component type="desktop-application">
+  <id>org.linuxspiceclient.LinuxSpiceClient</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+
+  <name>PxStation Linux</name>
+  <summary>SPICE client for Proxmox VE virtual machines</summary>
+  <summary xml:lang="it">Client SPICE per le macchine virtuali Proxmox VE</summary>
+
+  <developer id="io.github.lucamaroglio">
+    <name>Luca Maroglio</name>
+  </developer>
+
+  <description>
+    <p>
+      PxStation Linux lists the virtual machines of your Proxmox VE servers, starts and
+      stops them, and opens their SPICE display in remote-viewer with one click. When the
+      connection drops it reconnects automatically with a fresh ticket.
+    </p>
+    <ul>
+      <li>Virtual machines of several Proxmox servers, with their state</li>
+      <li>Connect, resume and connect, start and connect; power menu</li>
+      <li>Automatic reconnection with a new SPICE ticket</li>
+      <li>Status icon with the open sessions</li>
+      <li>Opens the .vv files downloaded from the Proxmox web interface</li>
+      <li>API token secrets kept in the system keyring (KWallet or GNOME Keyring)</li>
+      <li>Qt interface on KDE Plasma, GTK interface on Cinnamon</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">org.linuxspiceclient.LinuxSpiceClient.desktop</launchable>
+  <provides>
+    <binary>pxstation-linux</binary>
+    <mediatype>application/x-virt-viewer</mediatype>
+  </provides>
+
+  <url type="homepage">https://github.com/LucaMaroglio/pxstation-linux</url>
+  <url type="bugtracker">https://github.com/LucaMaroglio/pxstation-linux/issues</url>
+
+  <categories>
+    <category>Network</category>
+    <category>RemoteAccess</category>
+  </categories>
+
+  <keywords>
+    <keyword>Proxmox</keyword>
+    <keyword>SPICE</keyword>
+    <keyword>remote-viewer</keyword>
+    <keyword>virtual machine</keyword>
+  </keywords>
+
+  <content_rating type="oars-1.1" />
+
+  <releases>
+    <release version="0.3.2" date="2026-12-10">
+      <description>
+        <p>Debian package. A PyQt installed but unusable no longer prevents the start: the
+        other Qt version, or GTK, is used instead. Ctrl+C, SIGTERM and SIGHUP quit the
+        program.</p>
+      </description>
+    </release>
+    <release version="0.3.1" date="2026-11-25">
+      <description>
+        <p>New name, icon and logo; English and Italian interface.</p>
+      </description>
+    </release>
+  </releases>
+</component>
