@@ -7,12 +7,6 @@
 
 [English](README.md) | **Italiano**
 
-> **PxStation Linux è un fork del porting per Linux di
-> [macos-spice-client](https://github.com/pawelwiecaszek/macos-spice-client)** di Paweł Więcaszek
-> (licenza MIT), rinominato e mantenuto da Luca Maroglio. Fa parte della famiglia PxStation insieme a
-> [PxStation Mac](https://github.com/LucaMaroglio/pxstation-mac) e
-> [PxStation Windows](https://github.com/LucaMaroglio/pxstation-win).
-
 Le macchine virtuali **Proxmox VE** sulla scrivania Linux: elenco delle VM, accensione e
 spegnimento, connessione con un clic e **riconnessione automatica con un ticket nuovo**. Lo
 schermo della VM è mostrato da `remote-viewer` (virt-viewer).
