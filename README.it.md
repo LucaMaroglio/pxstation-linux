@@ -1,4 +1,7 @@
-<p align="center"><img src="docs/PxStationLogo.png" width="128" height="128" alt="PxStation Linux"></p>
+<p align="center">
+    <img src="docs/PxStationLogo.png#gh-light-mode-only" height="200" width="200" alt="PxStation"/>
+    <img src="docs/PxStationLogo-Dark.png#gh-dark-mode-only" height="200" width="200" alt="PxStation"/>
+</p>
 
 # PxStation Linux
 
