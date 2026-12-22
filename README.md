@@ -131,7 +131,7 @@ sudo apt install ./dist/pxstation-linux_0.3.2_all.deb
 ```
 
 The ready-made package can also be downloaded from the
-[Releases](https://github.com/LucaMaroglio/pxstation-linux/releases) page on GitHub.
+[Releases](https://github.com/LucaMaroglio/PxStation-Linux/releases) page on GitHub.
 
 To remove it: `sudo apt remove pxstation-linux`. Settings and tokens in the
 keyring are kept.
